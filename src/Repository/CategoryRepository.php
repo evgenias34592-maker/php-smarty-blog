@@ -11,18 +11,6 @@ final class CategoryRepository
     }
 
     /**
-     * @return list<array<string, mixed>>
-     */
-    public function findAll(): array
-    {
-        $stmt = $this->pdo->query(
-            'SELECT id, name, slug, description FROM categories ORDER BY name ASC'
-        );
-
-        return $stmt->fetchAll();
-    }
-
-    /**
      * @return array<string, mixed>|null
      */
     public function findBySlug(string $slug): ?array

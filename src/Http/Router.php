@@ -16,6 +16,9 @@ final class Router
     public function match(): ?array
     {
         $path = $this->request->path();
+        if (str_contains($path, '?')) {
+            $path = strstr($path, '?', true) ?: $path;
+        }
 
         if ($path === '/') {
             return [

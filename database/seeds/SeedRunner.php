@@ -57,24 +57,19 @@ try {
             3
         );
         $views = random_int(0, 5000);
-        $daysAgo = random_int(0, 90);
-        $publishedAt = (new DateTimeImmutable("-{$daysAgo} days"))
-            ->format('Y-m-d H:i:s');
+        $publishedAt = date('Y-m-d H:i:s', strtotime('-' . random_int(1, 60) . ' days'));
+        $imagePath = '/uploads/placeholder-' . (($i - 1) % 3 + 1) . '.jpg';
 
         $postStmt->execute([
             $title,
             $slug,
             $excerpt,
             $body,
-            null,
+            $imagePath,
             $views,
             $publishedAt,
         ]);
         $postId = (int) $pdo->lastInsertId();
-
-        $placeholderIndex = (($postId - 1) % 4) + 1;
-        $imageUrl = sprintf('/uploads/placeholder-%d.jpg', $placeholderIndex);
-        $pdo->prepare('UPDATE posts SET image = ? WHERE id = ?')->execute([$imageUrl, $postId]);
 
         $numCats = random_int(1, 3);
         $picked = array_rand(array_flip($categoryIds), $numCats);

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Bootstrap;
+use App\Controller\BaseController;
 use App\Http\Request;
 use App\Http\Router;
 
@@ -19,6 +20,7 @@ if ($match === null) {
     http_response_code(404);
     header('Content-Type: text/html; charset=utf-8');
     $smarty = Bootstrap::smarty();
+    BaseController::assignNavCategories($smarty);
     $smarty->display('errors/404.tpl');
     exit;
 }
@@ -29,9 +31,9 @@ $method = $match['method'];
 if ($method === 'index') {
     $controller->index();
 } elseif ($method === 'show') {
-  if ($match['handler'] === \App\Controller\CategoryController::class) {
-      $controller->show($match['params'], $request);
-  } else {
-      $controller->show($match['params']);
-  }
+    if ($match['handler'] === \App\Controller\CategoryController::class) {
+        $controller->show($match['params'], $request);
+    } else {
+        $controller->show($match['params']);
+    }
 }

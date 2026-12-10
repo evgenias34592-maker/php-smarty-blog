@@ -10,6 +10,12 @@ use Smarty;
 
 abstract class BaseController
 {
+    public static function assignNavCategories(Smarty $smarty): void
+    {
+        $categoryRepo = new CategoryRepository(Bootstrap::pdo());
+        $smarty->assign('nav_categories', $categoryRepo->findAllHavingPosts());
+    }
+
     protected function smarty(): Smarty
     {
         return Bootstrap::smarty();
@@ -21,8 +27,7 @@ abstract class BaseController
         header('Content-Type: text/html; charset=utf-8');
 
         $smarty = $this->smarty();
-        $categoryRepo = new CategoryRepository(Bootstrap::pdo());
-        $smarty->assign('nav_categories', $categoryRepo->findAll());
+        self::assignNavCategories($smarty);
         foreach ($data as $key => $value) {
             $smarty->assign($key, $value);
         }

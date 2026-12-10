@@ -46,7 +46,7 @@ final class CategoryController extends BaseController
             'page_title' => $category['name'],
             'category' => $category,
             'posts' => $posts,
-            'pagination' => $pagination,
+            'pagination' => (array) $pagination,
             'sort' => $sort['sortKey'],
             'order' => strtolower($sort['direction']),
             'category_path' => '/category/' . rawurlencode($category['slug']),

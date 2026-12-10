@@ -10,5 +10,5 @@
             {include file="partials/post-card.tpl" post=$post}
         {/foreach}
     </div>
-    <p><a class="link-more" href="/category/{$category.slug|escape:'url'}">Смотреть все статьи</a></p>
+    <p><a class="link-more" href="/category/{$category.slug|escape:'url'}">Все статьи</a></p>
 </section>

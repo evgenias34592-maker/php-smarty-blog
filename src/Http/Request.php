@@ -9,6 +9,11 @@ final class Request
     public function path(): string
     {
         $uri = $_SERVER['REQUEST_URI'] ?? '/';
+        $queryPos = strpos($uri, '?');
+        if ($queryPos !== false) {
+            $uri = substr($uri, 0, $queryPos);
+        }
+
         $path = parse_url($uri, PHP_URL_PATH);
 
         if ($path === false || $path === '') {
