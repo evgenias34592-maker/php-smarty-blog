@@ -1,0 +1,18 @@
+{
+    "name": "test-task/blog",
+    "description": "Simple PHP blog with MySQL and Smarty",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "smarty/smarty": "^4.5",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require-dev": {
+        "scssphp/scssphp": "^1.12"
+    }
+}
