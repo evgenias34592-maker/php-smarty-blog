@@ -57,8 +57,12 @@ try {
             3
         );
         $views = random_int(0, 5000);
-        $publishedAt = date('Y-m-d H:i:s', strtotime('-' . random_int(1, 60) . ' days'));
-        $imagePath = '/uploads/placeholder-' . (($i - 1) % 3 + 1) . '.jpg';
+        $baseTs = time();
+        if ((int) date('Y', $baseTs) >= 2026) {
+            $baseTs = strtotime('-1 year', $baseTs);
+        }
+        $publishedAt = date('Y-m-d H:i:s', strtotime('-' . rand(1, 60) . ' days', $baseTs));
+        $imagePath = '/uploads/placeholder-' . (($i - 1) % 5 + 1) . '.jpg';
 
         $postStmt->execute([
             $title,

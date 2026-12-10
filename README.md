@@ -24,7 +24,7 @@ docker compose exec app php database/seeds/SeedRunner.php
 - `src/` — контроллеры, репозитории, роутинг
 - `templates/` — шаблоны Smarty
 - `database/schema.sql` — схема БД (подхватывается при первом запуске MySQL)
-- `database/seeds/SeedRunner.php` — демо-данные (картинки через `picsum.photos`)
+- `database/seeds/SeedRunner.php` — демо-данные (локальные изображения в `public/uploads/`)
 
 ## Переменные окружения
 
@@ -39,7 +39,7 @@ docker compose exec app php database/seeds/SeedRunner.php
 ## Безопасность
 
 - Запросы к БД через PDO prepared statements; `ORDER BY` только по whitelist.
-- Вывод в шаблонах с экранированием; URL изображений проверяются на HTTPS и хост `picsum.photos`.
+- Вывод в шаблонах с экранированием; пути к изображениям — только локальные `/uploads/…` (whitelist по имени файла) или HTTPS с разрешённых хостов из конфига.
 
 ## Повторный сидинг
 
